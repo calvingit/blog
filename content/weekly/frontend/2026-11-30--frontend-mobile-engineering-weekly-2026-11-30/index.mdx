@@ -1,0 +1,50 @@
+---
+title: Frontend & Mobile Engineering Weekly：Vite 8.4 引入基于允许列表的开发服务器文件检查；Nuxt 4.7 实验性支持 Nitro v3
+slug: frontend-mobile-engineering-weekly-2026-11-30
+description: 11 月 23 日至 29 日，Nuxt 4.7、Vite 8.4、Firefox 161、Chrome 158 安全更新、Rspack 2.3.4、Ladybird alpha
+date: 2026-11-30
+lastUpdated: 2026-11-30
+series: frontend
+tags:
+  - Nuxt
+  - Vite
+  - Firefox
+  - Chrome
+  - Rspack
+  - Vue Router
+  - Node.js
+  - Ladybird
+  - Nitro
+  - CSS
+searchIndex: true
+---
+
+本期覆盖 2026 年 11 月 23 日 00\:00 至 11 月 29 日 23\:59（UTC+8），整理前端与移动端的官方公告、版本发布和安全更新。
+
+## Web 框架与浏览器
+
+- [Nuxt 4.7 实验性支持 Nitro v3，并修复三项安全问题](https://nuxt.com/blog/v4-7)
+  > Nuxt 团队 11 月 24 日发布 4.7.0。本版可在依赖中加入 `nitro` 后以仍为候选发布的 Nitro v3 构建 Nuxt 4 应用，官方称该路径为高度实验性，并在 Nuxt 4 上通过 `nitroLegacy` 兼容层保留 Nitro v2 与 h3 v1 的部分行为；无论是否关闭兼容层，路由规则 `/blog/*` 也会匹配 `/blog/2026/hello` 这类更深路径，且服务端导入不再回退到 Nuxt 自身依赖。本版随附 Nuxt CLI 4.1，新增实验性 WebMCP（`experimental.webmcp`），可用 Standard Schema 校验 `runtimeConfig`，并以 `@nuxt/rsbuild-builder` 取代已弃用的 `@nuxt/rspack-builder`，同时要求 `vue` 为 `^3.5.46`，不再捆绑安装 Nuxt DevTools。此次还修复三项安全问题：通配 `cache`、`swr` 或 `isr` 规则可能导致 `_payload.json` 在用户间串用（GHSA-jxc9-w3j6-pwp2，Medium）、catch-all 路由上编码斜杠的问题（GHSA-vrh2-cfcx-c3fg，Medium），以及仅影响可从非信任网络访问的 `nuxt dev` 的运行时配置问题（GHSA-h5xj-x893-p5f7，Low）。
+
+- [Vue Router 5.5.2 加入对 Vapor 模式的支持](https://github.com/vuejs/router/releases/tag/v5.5.2)
+  > Vue Router 11 月 26 日发布 5.5.2，并于 11 月 27 日发布 5.5.3。5.5.2 加入对 Vue 实验性 Vapor 模式的支持，并修复 Vapor 组件的 `onRouteRendered` 与滚动恢复；实验性 API 中，服务端请求之间的 data loader 上下文改为相互隔离，同时移除已弃用的 `NavigationResult`（该项为 breaking）。5.5.3 为实验性路由增加 `caseSensitive` 选项，并将 Node ESM 入口中的 `__VUE_OPTIONS_API__` 默认值设为 `true`。
+
+- [Firefox 161 支持 CSS random() 与 CSS Typed OM](https://www.firefox.com/en-US/firefox/161.0/releasenotes/)
+  > Mozilla 11 月 24 日向稳定渠道发布 Firefox 161.0。本版支持 CSS `random()` 函数，以及 `var()`、`attr()` 与 `env()` 主参数中的嵌套替换函数；同时支持 CSS Typed Object Model，可用 `Element.computedStyleMap()` 等以类型化对象读写 CSS 值，但尚不支持 `CSSColorValue` 等颜色值接口。本版还允许同源页面通过 Async Clipboard API 读写以 `"web "` 为前缀的自定义格式。
+
+- [Chrome 158 稳定渠道修复一项 Critical 级别漏洞](https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html)
+  > Google 11 月 23 日将 Chrome 稳定渠道更新至 158.0.8127.88/.89（Windows 与 macOS）以及 158.0.8127.88（Linux），包含 1 项安全修复。该项编号为 CVE-2026-134401，严重级别为 Critical，涉及 Variations 中的输入验证不当，由 Google 于 2026 年 8 月 28 日报告。
+
+- [Ladybird 进入 alpha](https://ladybird.org/posts/alpha/)
+  > Andreas Kling 11 月 23 日宣布 Ladybird 进入 alpha，提供 macOS 与 Linux 下载。该浏览器使用从零编写的自有引擎，并非既有引擎的分叉；官方说明部分网站可能无法正常工作，浏览器有时会崩溃，并且目前不对安全性作出承诺。alpha 为滚动更新渠道，会定期自动更新，并支持 WebDriver 与 Firefox DevTools 协议。
+
+## 构建、运行时与工程工具
+
+- [Vite 8.4 引入基于允许列表的开发服务器文件检查](https://vite.dev/blog/announcing-vite8-4)
+  > Vite 团队 11 月 26 日发布 8.4.0。本版新增可选的允许列表文件检查：将 `server.fs.strict` 设为 `'extended'` 并把 `server.fs.allow` 设为 `[]` 后，开发服务器只提供从入口及其传递引用到的文件，插件生成的模块可通过 `environment.addSafeModule` 登记；官方计划在下一个主版本默认改用该方式。本版还改进动态 import 的预加载辅助，使 Chrome 156+、Firefox 155+ 与 Safari Technology Preview 252 等已实现相关规范更新的浏览器在重试失败的动态导入时一并重新获取对应 CSS；并支持 CSS `url()` 中的 subpath imports、Wasm 的 source phase import，以及高度实验性的 SSR bundled dev mode。本版还会检测同一项目中选项相近的重复开发服务器进程，发现后报错退出，可用 `--bypass-lock` 跳过该项检查。
+
+- [Rspack 2.3.4 减小产物体积并加入 Solid v2 支持](https://github.com/web-infra-dev/rspack/releases/tag/v2.3.4)
+  > Rspack 11 月 24 日发布 2.3.4。本版在较新的 `output.environment` 目标下减少运行时辅助代码并改进 tree-shaking，新增 `output.environment.spread` 与 `output.environment.symbol`；内置插件与 loader 的诊断信息会带上插件名、loader 名和源文件名。本版还通过 `solid-loader` 支持 Solid v2，`create-rspack` 新增 `solid-js` 与 `solid-ts` 模板。
+
+- [Node.js 27 alpha 将 node:sqlite 标为稳定](https://nodejs.org/en/blog/release/v27.0.0-alpha.0.2.0)
+  > Node.js 项目 11 月 26 日发布 27.0.0-alpha.0.2.0（Alpha）。该版本将内置模块 `node:sqlite` 标为稳定，并新增 `statement.columnCount` 访问器，在未提供 SQLite 支持时抛出 `ERR_NO_SQLITE`。上述稳定性标记目前只出现在 Node.js 27 的这一 alpha 版本中。
