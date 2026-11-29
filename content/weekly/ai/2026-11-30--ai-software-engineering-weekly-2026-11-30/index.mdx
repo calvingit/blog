@@ -1,0 +1,64 @@
+---
+title: AI Software Engineering Weekly：Skills over MCP 进入公开测试；OpenCode 2.4 加入内置浏览器与 Automations
+slug: ai-software-engineering-weekly-2026-11-30
+description: 11 月 23 日至 29 日，Skills over MCP、OpenCode 2.4、Claude Code 2.1.332、Codex 0.172、Workspace MCP、sudo L7
+date: 2026-11-30
+lastUpdated: 2026-11-30
+series: ai
+tags:
+  - Skills over MCP
+  - Claude Code
+  - OpenCode
+  - Codex
+  - Antigravity
+  - Devin Desktop
+  - Google Workspace
+  - AgentCore
+  - sudo L7
+  - SpecEngineeringBench
+searchIndex: true
+---
+
+本期覆盖 2026 年 11 月 23 日 00\:00 至 11 月 29 日 23\:59（UTC+8），整理 coding agent 与开发工具的版本与功能更新，MCP 与 agent 运行时相关的基础设施，以及三篇 coding agent 评测研究。
+
+## Coding Agent 与开发工具
+
+- [Skills over MCP 进入公开测试，Tasks 与 Elicitation 一般可用](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
+  > Anthropic 11 月 24 日宣布，Skills over MCP 在 Claude 与 Claude Code 中进入公开测试：MCP 服务器可随工具发布 skills，Claude 仅在需要时加载，并随服务器更新。这一功能对 Pro、Max 与 Ultra 方案默认开启，Team 需由管理员打开，Enterprise 尚未提供。同期，Tasks 与 Elicitation 在 Claude 与 Claude Code 中对 Pro、Max 与 Ultra 一般可用，并向 Team 与 Enterprise 组织逐步推送：Tasks 允许服务器在后台运行耗时操作或完整 agent 循环，Elicitation 允许服务器在工具调用中暂停并向用户征求输入。File Uploads 扩展可将 PDF、表格和图片交给 MCP 服务器而不经过上下文窗口，官方写明即将向 Pro、Max、Ultra 以及符合条件的 Team 与 Enterprise 方案推出，目前尚未交付。
+
+- [Claude Code 2.1.331–2.1.332：Code Mode 扩展到更多云平台，并加入 MCP 服务器 skills](https://github.com/anthropics/claude-code/releases/tag/v2.1.332)
+  > Anthropic 在 11 月 24 日和 25 日发布 Claude Code 2.1.331 与 2.1.332。2.1.331 让 Code Mode 可用于 Amazon Bedrock、Google Cloud 的 Agent Platform、Microsoft Foundry 以及 Claude Platform on AWS 上的终端会话；`claude doctor` 新增 API 连通性检查；插件清单支持 `optionalDependencies`。本版还预告，在 11 月 30 日或之后的未来版本中，托管设置 `extraKnownMarketplaces` 中的插件市场将默认自动更新，可在对应条目上设置 `"autoUpdate": false` 以退出。2.1.332 新增来自 MCP 服务器的 skills（测试阶段），在 `/` 菜单中显示为 `server:skill`；并新增 `PreSkillShellCommand` hook，可在加载时拒绝 skill 或命令中的内联 shell 命令，若 2.1.331 及更早版本的设置文件中写了这一 hook 名，启动时会弹出对话框。本版还把 Bedrock Mantle、Agent Platform 与 Foundry 上改用 Sonnet 5 或 5.5 的终端和 VS Code 会话，在未指定模式时改为默认进入 auto mode，可设置 `disableAutoMode` 为 `"disable"` 以关闭。
+
+- [OpenCode 2.4.0–2.4.2：内置桌面浏览器、Automations 与插件自动更新](https://github.com/anomalyco/opencode/releases/tag/v2.4.2)
+  > OpenCode 在 11 月 23 日和 26 日发布 2.4.0、2.4.1 与 2.4.2。2.4.0 在桌面端加入内置浏览器，可从 Chrome、Edge、Firefox 或 Safari 导入登录状态和浏览历史，并从 Chromium 浏览器或 Chrome、Edge 商店添加扩展；同一持久桌面配置文件中的标签会在重启后保留，agent 可读取并操作这些页面，聊天中的链接默认在浏览器面板打开，权限规则中的 `browser` deny 会拒绝所有 agent 浏览器调用。本版还新增 Automations：可用 `/automation` 管理定时、cron 或 MCP 事件触发的提示、脚本或 shell 命令，也可在配置中设置 `"automations": false` 关闭。写成 `name@latest`、版本范围、Git 分支或 `semver:` 范围的插件会在启动时及每 24 小时检查并自动更新，超出范围的版本不会安装，新版本加载失败则继续使用旧版本；GitHub Copilot 不再读取 `GITHUB_TOKEN`，需设置 `COPILOT_GITHUB_TOKEN` 或使用 OAuth 登录。2.4.2 将「始终允许」的 web fetch 审批改为只针对这一站点（此前会允许所有 URL，旧版已保存的审批保持原状），并规定 Automations 在一次失败后仍按计划继续运行。
+
+- [Codex CLI 0.172.0：线程链接跳转、斜杠命令补全与延迟启动 stdio MCP](https://github.com/openai/codex/releases/tag/rust-v0.172.0)
+  > OpenAI 11 月 24 日发布 Codex CLI 0.172.0。本版可在搜索结果和对话记录中跟随 thread 链接，打开已保存的对话和嵌套 agent；对受支持的斜杠命令可用 `Tab` 补全参数，例如 `/mcp lo` 会补全为 `/mcp login`；可在 agent command center 中用 `Shift+Up` 和 `Shift+Down` 在任务组之间跳转。可选的 stdio MCP 服务器在已缓存工具列表时，默认改为首次工具调用时再启动；可在 `config.toml` 中为单个已连接的 app 工具设置 approval reviewer；app-server 客户端可在设置或登录时选择 Amazon Bedrock Runtime。本版还把 Code Mode 的主机连接全部改为使用 gRPC，并弃用 `code_mode_host_grpc` 设置。
+
+- [Antigravity CLI 1.5.15–1.5.20：修复敏感文件审批绕过，并加入对话清理命令](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20)
+  > Google 在 11 月 23 日至 29 日先后发布 Antigravity CLI 1.5.15 至 1.5.20。1.5.15 将 `/model` 中 Orchestrator 的 Planner 与 Executor 默认 thinking Effort 改为在可用时使用 `high`（否则回退到这一模型族提供的最高档），已保存在 `settings.json` 中的 `"orchestrator"` 选择不变。1.5.16 开始发现 `~/.agents/skills` 中的用户级 skills，并调整 Auto mode：当目标文件位于版本控制仓库内，或改动只新增内容时，不再就工作区外的创建或编辑提问，覆盖已有行、隐藏路径、版本控制与 hook 元数据以及系统目录仍需批准。1.5.17 修复了 Gemini Enterprise 与企业模型网关会话在允许访问工作区外文件时，可绕过对 `.git`、`.env`、`config.json`、`hooks.json` 和 `mcp_config.json` 等敏感文件的内置批准与拒绝规则的问题。1.5.18 修复了通过 `file:///` URI 读写文件时未套用文件权限规则和批准提示的问题。1.5.19 与 1.5.20 新增 `agy conversations list`、`clean` 与 `compact` 等命令，用于查看磁盘占用、清理旧对话，以及在保留备份的前提下压缩空闲已保存对话。
+
+- [Devin Desktop 3.15.14 加入应用内浏览器](https://docs.devin.ai/desktop/changelog)
+  > Devin Desktop 11 月 25 日发布 3.15.14。本版加入应用内浏览器（Browser 标签），可与会话并排打开网页、本地开发服务器以及 Devin Cloud 暴露的端口，保留 cookies，支持为聊天选择页面元素或区域，并由 agent 控制浏览器。Devin Local 对话中的 shell 代码块新增 “Insert in terminal” 按钮，会把命令写入终端提示符但不执行；本版还在 macOS、Linux 与 Windows 上执行 `system.json` 中的 MDM 登录策略（`enterprise_host` 与 `account_id`）。
+
+## 工程实践与基础设施
+
+- [Google Workspace MCP 服务器与 Workspace CLI 一般可用](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html)
+  > Google 11 月 24 日宣布，Workspace MCP 服务器与官方 Workspace CLI 一般可用，面向所有 Google Workspace 客户与开发者，并将在两周内向 Rapid Release 与 Scheduled Release 域完成推送。MCP 服务器由 Google 托管，覆盖 Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat 与 Tasks（Keep 尚未提供）；CLI 用于终端、虚拟机和容器沙箱中的本地 agent，并包含打包的 agent skills。官方同时为 Gmail、Drive 与 Calendar 启用两档用量：Standard 免费并有已公布配额，Scaled 将从 2027 年 4 月 1 日起对超过每日免费额度的用量收费。官方还规定，AI agent 须通过 Workspace MCP 服务器或 CLI 访问 Workspace 数据，而不能直接调用 REST API，技术强制将于 2027 年 2 月 1 日开始。
+
+- [Amazon Bedrock AgentCore runtime instances 在 GovCloud（US-West）一般可用](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-instances-govcloud/)
+  > AWS 11 月 23 日宣布，Amazon Bedrock AgentCore runtime instances 在 AWS GovCloud（US-West）区域一般可用。这一计算类型在用户自己账号的 Amazon EC2 实例上运行 agent，由 AgentCore 负责开通、补丁、扩展与生命周期管理，可选择 GPU、内存优化或计算优化实例，会话最长 14 天。实例、存储卷和会话数据留在 GovCloud（US-West）；runtime instances 可与默认的无服务器、基于 microVM 的 AgentCore runtime 一起使用。除 EC2 费用外，还需支付对已开通计算的管理费用。
+
+- [AWS Lambda 可用 durable functions 编排 MicroVM，进入开发者预览](https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/)
+  > AWS 11 月 25 日宣布，可用 Lambda durable functions 编排 Lambda MicroVMs 的扩展进入开发者预览，并写明预览功能可能变更，不应用于生产。这一扩展为在 MicroVM 上运行任务并管理其生命周期提供 durable 操作，可用于在隔离沙箱中运行不受信任或由 agent 生成的代码；一次 durable function 可并行编排多个 MicroVM，并可由 Amazon SQS 或 EventBridge 等事件源触发。MicroVM 会话可让任务共享同一文件和内存；可选的 worker 库在 MicroVM 镜像内接收任务、发送心跳并报告结果。这一扩展目前用于 TypeScript 与 Python 的 AWS Durable Execution SDK，并在所有已支持 Lambda durable functions 与 Lambda MicroVMs 的区域提供。
+
+## 研究与 Benchmark
+
+- [sudo L7：用 60 个 staff 级任务评测 coding agent 的工程判断](https://arxiv.org/abs/2611.30517)
+  > Nick Heiner 等人 11 月 23 日在 arXiv 发布 sudo L7（arXiv:2611.30517），包含 60 个由 staff 级别工程师撰写的软件工程任务，其中 38 个位于私有生产代码库，每个任务都建立在此前前沿模型失败的场景上，并配有隐藏的、由专家撰写的 1,287 条原子评分标准。一次尝试须满足两个最高严重级别的全部标准才算通过，且这些门槛标准中有一半以上考查的不是功能正确性。作者报告，截至 2026 年 11 月的公开排行榜上（19 个模型，各自使用开发者提供的 harness 或 OpenCode，每项任务 3 次尝试），Claude Fable 5.2 通过 52.2% 的尝试，Claude Sonnet 5.5 为 50.6%，Claude Opus 5.5 为 46.1%；GPT-6.1 Sol、Claude Fable 5.1 与 GPT-6 Astra 为 31–34%，其余 13 个模型至多为 18.9%。
+
+- [SpecEngineeringBench：评测 coding agent 作为自主规格工程师](https://arxiv.org/abs/2611.32973)
+  > Xingjian Wang 等人 11 月 25 日在 arXiv 发布 SpecEngineeringBench（arXiv:2611.32973），包含来自 78 个开源 Python 仓库、覆盖 16 个应用类别的 100 个实例，每个实例含多处已记录缺陷，用于评测 coding agent 把功能需求转成可执行测试，并用执行结果发现和验证缺陷的能力。评测分为生成测试套件和通过执行分析发现缺陷两项任务。作者在 7 个前沿 coding agent 上报告，Head Pass Rate 为 91.47%，面向变更的覆盖率为 80.48%，但 Fail-to-Pass Rate 为 26.36%；定位召回率在文件级为 78.11%，在函数级降至 51.29%。
+
+- [论文考察 coding agent 仓库级补丁中不必要编辑的比例与来源](https://arxiv.org/abs/2611.34875)
+  > Aakash Goel、Benjamin Steenhoek 与 Yu Hu 11 月 26 日在 arXiv 发布论文（arXiv:2611.34875），提出 Delta Residue Attribution（DRA），用于判断仓库级 agent 补丁中每个代码单元是否必要。作者把 DRA 用于 SWE-bench Verified 与 DeepSWE 上 18 个前沿模型、共 7,660 条已解决的 GitHub Copilot CLI 轨迹（分别为 6,728 与 932 条）。作者报告，agent 补丁改动的行数多于开发者；在 SWE-bench Verified 上，多出的编辑中 61% 是新增测试、13% 是文档，agent 代码的平均 `NP_code` 为 0.887、开发者为 0.864，仍有 11% 的代码单元不必要，其中 89% 会改变行为。
