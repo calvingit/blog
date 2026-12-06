@@ -1,0 +1,57 @@
+---
+title: AI Software Engineering Weekly：Cursor 并入 Grok Build，Codex CLI 可直接开启云端会话
+slug: ai-software-engineering-weekly-2026-12-07
+description: 11 月 30 日至 12 月 6 日，Cursor 并入 Grok Build，Codex CLI 支持云端会话，Spring 公布 Java 与 Kotlin 的 agent 框架，另有 Freehand 和最小改动提示实验。
+date: 2026-12-07
+lastUpdated: 2026-12-07
+series: ai
+tags:
+  - Grok Build
+  - Codex
+  - Claude Code
+  - Spring AI
+  - AgentCore
+  - pstack
+  - Freehand
+  - SWE-bench
+searchIndex: true
+---
+
+本期覆盖 2026 年 11 月 30 日至 12 月 6 日（UTC+8）。开发工具方面，Cursor 并入 Grok Build，Codex CLI 增加启动和恢复云端会话的命令；研究方面，几篇论文分别检验了精简 agent 运行框架、限制补丁范围和对比执行轨迹的效果。
+
+## Coding Agent 与开发工具
+
+- [Cursor 更名为 Grok Build，重写的 Agents Window 开放测试](https://grok.com/news/cursor-is-now-grok-build)
+  > SpaceXSI 11 月 30 日宣布将 Cursor 桌面端改名为 Grok Build，原有 IDE、agent 会话和第三方模型继续可用。同一品牌下的 Grok Build TUI 改用 Cursor 的 agent 运行框架；重写后的 Agents Window 进入公开测试，Web 端与桌面端采用相同架构，可使用云端 agent 和 Projects。
+
+- [Codex CLI 0.174.0 可开启和恢复云端会话](https://github.com/openai/codex/releases/tag/rust-v0.174.0)
+  > OpenAI 12 月 4 日发布 Codex CLI 0.174.0，新增 `codex --cloud` 和 `codex resume --cloud`，新会话可以用 `--env` 指定运行环境。Agent Command Center 支持在同一处查看本地和已连接的云端任务；断线恢复时，客户端可保留输入草稿，并在补齐会话历史后再发送排队消息。
+
+- [Claude Code 2.1.337 支持从 Git 地址安装插件](https://github.com/anthropics/claude-code/releases/tag/v2.1.337)
+  > Anthropic 在 v2.1.337 中为终端新增 `/plugin install <git address>`，接受 `git@`、`https://` 或 `owner/repo` 地址。Claude Desktop、云端和 Remote Control 会话中，正在运行的 skill 可以切到后台；第三方模型提供商不支持这一操作，skill 也可以通过 frontmatter 中的 `background: false` 保持在当前会话运行。
+
+## 工程实践与基础设施
+
+- [Spring 公布面向 Java 和 Kotlin 的 Spring AI Agent](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+  > Spring AI 团队 12 月 3 日公布 Spring AI Agent，与 JetBrains 合作，将 Koog 的部分设计引入 JVM 上的 agent 框架。`Agent<I, O>` 用 Java record、Kotlin data class 等类型表达输入输出，支持同步与异步调用。项目仍在孵化，团队计划将它并入拟于 2027 年 5 月发布的 Spring AI 3.0。
+
+- [AWS 为 AgentCore Runtime 加入 Strands Box 支持](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/)
+  > AWS 12 月 1 日宣布 Amazon Bedrock AgentCore Runtime 支持开源沙箱 Strands Box。Strands Box 在受限环境中运行 agent，并通过开源策略语言 Dogwood 约束它执行的操作；在这项支持推出前，开发者在云上运行 Strands Box 需要自行打包和配置 AWS 资源。
+
+- [pstack 0.15.51 补充成对对照、消融和盲评规则](https://github.com/cursor/plugins/pull/1422)
+  > Lauren Tan 12 月 4 日合并 pstack 0.15.51，将成对对照、负对照、逐项消融、盲评以及交换评审顺序等要求写入 Eval 手册。新增的 `/no-prose` 用来检查哪些给 agent 的文字规则可改由代码或检查项约束；同一个 PR 也为帮助文档补上了 `/reframe` 的用法。
+
+## 研究与 Benchmark
+
+- [Freehand 将 agent 运行框架缩减到 shell、可编辑上下文和用量计量](https://arxiv.org/abs/2612.02442)
+  > Microsoft Research 等机构的作者在预印本中公开 Freehand。框架提供一个 shell，允许模型自行编辑历史消息文件，并在每轮报告上下文大小、token、成本和耗时，由模型决定何时清理上下文或等待命令完成。论文对比了多个现有框架，报告 Freehand 在作者测试的配置中兼顾了更高成绩与更低成本，结果受所用模型和评测设置限制。
+
+- [论文用最小改动提示减少 coding agent 的额外编辑](https://arxiv.org/abs/2612.04613)
+  > Jay Desai 等人 12 月 2 日发表预印本，分析 14 个公开 agent 在 SWE-bench Verified 上的 6,790 个任务运行结果，以人工参考补丁为尺度衡量改动大小。作者报告，一段要求只做必要改动的系统提示，让 14 个模型中的 13 个降低了过度工程化评分（OES），跨模型的平均降幅为 40%，主要来自减少对参考补丁之外文件的修改。补丁大小与通过率之间的关系是观测结果，作者没有据此断定额外代码导致失败。
+
+- [IBM 研究对照成功与失败轨迹，定位 agent 最早的行为差异](https://arxiv.org/abs/2612.04118)
+  > Sergey Zeltyn 等人 12 月 2 日公开一项在 IBM AgMentor 实现的诊断方法：把同一任务的成功与失败运行按组件对齐，定位最早偏离成功路径的行为，再汇总重复出现的问题供工程师修正和复验。作者报告，在将 CUGA 换用另一底层模型的实验中，这套方法挽回了 AppWorld 上约 40% 的损失；这是单个模型迁移实验的结果。
+
+- [腾讯 SkillTide 从线上运行记录修订 agent skills](https://arxiv.org/abs/2612.04441)
+  > Xiaokai Zhou 等人 12 月 2 日公开 SkillTide，用执行记录确认多轮任务是否完成，再按失败原因局部修改 skill 的指令或代码。回归评测会重新执行只读任务，并用历史运行模拟会改变状态的任务。作者报告，在腾讯机器学习平台的部署中，最近三个月里与 skill 有关的任务缺陷比例从 15.29% 降到 3.05%。
+
