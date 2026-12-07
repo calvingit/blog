@@ -1,0 +1,58 @@
+---
+title: Frontend & Mobile Engineering Weekly：Android 18 发布首个 Beta，TypeScript 7.1 进入 RC
+slug: frontend-mobile-engineering-weekly-2026-12-07
+description: 11 月 30 日至 12 月 6 日，Android 18 首个 Beta、TypeScript 7.1 RC、Next.js 16.5、Expo Router 58 与 Rolldown 1.4。
+date: 2026-12-07
+lastUpdated: 2026-12-07
+series: frontend
+tags:
+  - Android 18
+  - Android 17
+  - Expo
+  - Expo Router
+  - Next.js
+  - TypeScript
+  - Chrome
+  - Rolldown
+  - Vite
+  - Maestro
+searchIndex: true
+---
+
+本期覆盖 2026 年 11 月 30 日至 12 月 6 日（UTC+8）。Google 发布 Android 18 首个 Beta，Microsoft 发布 TypeScript 7.1 RC；Expo 详解 Router 58 的稳定功能，并刊出一篇结合模拟器和 Maestro 做移动端回归测试的实录。
+
+## 移动端平台与框架
+
+- [Android 18 Beta 1 扩大无锁 MessageQueue 的覆盖范围](https://developer.android.com/blog/posts/the-first-beta-of-android-18)
+  > Google 12 月 4 日发布 Android 18 Beta 1，移除旧的加锁实现，让所有应用使用无锁 `MessageQueue`，不再受 `targetSdkVersion` 限制。依赖反射读取 `mMessages` 等私有字段的旧应用或 SDK 在 Android 18 上会读到 `null`。Beta 也开始分批启用后台服务的进程级软内存限制，首日不一定在所有测试设备生效。
+
+- [Android 17 QPR2 源码进入 AOSP，应用可声明软内存预算](https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp)
+  > Google 12 月 3 日将 Android 17 QPR2（SDK 37.2）推送到 AOSP。应用可为包或单个进程声明内存预算，超出预算时系统优先回收冷页，不会因此直接终止进程。本版没有新增由目标 SDK 触发的行为变化，但应用给自身发送广播的投递方式等运行时变化适用于所有应用。
+
+- [Expo Router 58 功能详解：数据加载器与原生导航组件转为稳定](https://expo.dev/blog/expo-router-sdk-58-even-more-native)
+  > Expo 11 月 30 日发布 Router 58 功能详解：数据加载器、服务端渲染和中间件不再需要 `unstable_` 标记，并在支持的 Web 输出模式下默认启用；数据加载器可通过 `Cache-Control` 控制缓存。Native Tabs 与 Toolbar 也转为稳定，新导航核心支持 React transitions 和 Activity。这篇是功能详解，Expo SDK 58 本身在 10 月已有发布说明。
+
+## Web 框架与浏览器
+
+- [Next.js 16.5.0 的 Turbopack 构建默认包含 WebP 支持](https://github.com/vercel/next.js/releases/tag/v16.5.0)
+  > Vercel 12 月 2 日发布 Next.js 16.5.0，移除 Turbopack 构建时控制 WebP 支持的功能开关，构建时始终启用 WebP。版本记录还列出重新引入的自定义 webpack 支持，仍标为实验性。
+
+- [Chrome 159 桌面稳定版开始小范围推送](https://chromereleases.googleblog.com/2026/12/early-stable-update-for-desktop.html)
+  > Google 12 月 2 日将 Chrome 159.0.8154.58/.59 推送到 Windows 和 macOS 的少量稳定渠道用户。公告明确这是 Early Stable 批次，没有宣布向所有桌面端稳定渠道用户推送。
+
+## 构建、运行时与工程工具
+
+- [TypeScript 7.1 RC 新增动态导入改写开关和实验性 Wasm 包](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)
+  > Microsoft 12 月 4 日发布 TypeScript 7.1 RC，新增 `--disableDynamicImportExtensionRewriting`，可关闭对非字面量动态导入的运行时扩展名改写，同时保留静态相对导入的改写。团队还发布实验性的 `@typescript/typescript-wasip1-wasm`；该包可作为库使用，也可在 WASI 运行时运行 `tsc` 或语言服务器。7.1 文档还介绍了 content mapper 插件接口，可将嵌入 TypeScript 的文件映射为类型检查所需的虚拟内容。
+
+- [Rolldown 1.4 实验性支持延迟求值的 import defer](https://github.com/rolldown/rolldown/releases/tag/v1.4.0)
+  > Rolldown 团队 12 月 2 日发布 1.4.0，可通过 `experimental.importDefer` 启用 `import defer` 和 `import.defer()`，推迟模块求值；开发模式和 Vite 尚不支持。该版本也改了内置插件的兼容行为：带版本信息的内置插件若来自另一个版本的 Rolldown，会报 `BUILTIN_PLUGIN_VERSION_MISMATCH`，而非被静默忽略。
+
+- [Vite 8.4.1 向 Rolldown 提供样式模块大小](https://github.com/vitejs/vite/releases/tag/v8.4.1)
+  > Vite 团队 12 月 2 日发布 8.4.1，向 Rolldown 提供样式模块的大小，并在类型声明中公开 `ResolvedEnvironmentOptions`。本版也修正了配置合并时环境级配置的处理；如果 WebAssembly SIMD 不可用，模块语法解析会回退到非 Wasm 版的 `es-module-lexer`。
+
+## 工程博客与项目进展
+
+- [Expo 工程案例：用 Maestro 跑冒烟测试，用云模拟器补充交互走查](https://expo.dev/blog/qa-swarm-expo-simulators-business-app)
+  > Infinite Red 工程师 Tyler Williams 12 月 3 日在 Expo 博客记录了一个业务应用的 QA 流程：每个 PR 跑 Maestro 冒烟测试，覆盖启动、页面导航和若干关键操作；涉及视觉或交互细节的走查则交给 agent，在 Expo 云模拟器中分开执行。作者展示的单次运行结果包括摘要、录屏和截图，供人工回查。
+
