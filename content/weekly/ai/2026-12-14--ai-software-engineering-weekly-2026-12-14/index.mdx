@@ -1,0 +1,54 @@
+---
+title: AI Software Engineering Weekly：GPT-6.3 Astra 支持单次请求长时间运行
+slug: ai-software-engineering-weekly-2026-12-14
+description: 12 月 7 日至 13 日，GPT-6.3 Astra 加入持续模式，Claude API 开放异步工具，CNCF 对比八款编码 CLI，另有一项编码 agent 流程遵循实验。
+date: 2026-12-14
+lastUpdated: 2026-12-14
+series: ai
+tags:
+  - GPT-6.3 Astra
+  - Codex
+  - Claude Code
+  - Claude API
+  - Crush
+  - Hermes Agent
+  - Pi
+  - Lean 4
+  - SWE-bench
+searchIndex: true
+---
+
+本期覆盖 2026 年 12 月 7 日至 13 日（UTC+8）。OpenAI 和 Anthropic 分别更新了长任务与异步工具的执行方式，CNCF 对比了八款编码 CLI，一篇预印本则从执行轨迹检查 agent 是否遵守开发流程。
+
+## Coding Agent 与开发工具
+
+- [GPT-6.3 Astra 为 Codex 和 Responses API 加入持续模式](https://openai.com/index/introducing-gpt-6-3-astra/)
+  > OpenAI 12 月 11 日推出 GPT-6.3 Astra。Codex 的持续模式允许模型围绕一次请求多次尝试、检查结果并调整做法；Responses API 的持续推理仍处于测试阶段，每轮最多可运行 24 小时。这个时间上限对应单次请求，不是定时任务。
+
+- [Crush 1.0 接入交互终端，保留压缩前的近期对话](https://github.com/charmbracelet/crush/releases/tag/v1.0.0)
+  > Charm 12 月 10 日为 Crush 发布 1.0.0，agent 可以运行需要交互的终端程序，并在需要用户输入时交还键盘控制。会话压缩时，Crush 会原样保留最近一段对话，只总结更早的消息；被替换的原始记录会保存到文件中。
+
+- [Hermes Agent 1.0 为定时任务增加收件箱](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0)
+  > Nous Research 12 月 8 日发布 Hermes Agent 1.0.0，从桌面端或 Web 对话创建的定时任务会把运行结果送到侧栏收件箱，回复已完成的结果会开启普通对话。新版还加入配置档案的备份与转移，可以导出配置和历史，或迁移到指定的 Hermes Cloud agent。
+
+- [Claude Code 为 macOS 沙箱增加仓库创建开关](https://github.com/anthropics/claude-code/releases/tag/v2.1.346)
+  > Anthropic 在 Claude Code 2.1.346 中增加 `sandbox.allowNewRepositories`。在 macOS 上开启后，沙箱中的命令可以在当前项目内克隆或创建 Git 仓库。这个设置针对项目内的操作，不代表移除了沙箱限制。
+
+## Agent 运行与集成
+
+- [Claude Messages API 正式支持异步自定义工具](https://claude.com/changelog/async-tools-keep-claude-working)
+  > Anthropic 12 月 9 日将异步工具开放为 Messages API 的正式功能，在 Claude Managed Agents 中则仍为公开测试。对于运行数分钟的构建或测试，应用可以先返回运行中状态，让 Claude 回复用户或调用其他工具，再由应用提交最终结果。Messages API 的调用方仍负责跟踪作业并递交结果。
+
+- [Earendil 正式开放 Pi 的 Radius 推理服务](https://earendil.com/posts/radius/)
+  > Earendil 12 月 10 日宣布 Radius Inference 正式可用。选择 Radius 作为 Pi 的可选推理供应商后，用户可在 Pi 中配置虚拟模型、路由规则和预算；Radius 同时提供订阅和按量付费方式。Pi 本身继续支持用户选择其他推理供应商。
+
+- [CNCF 对比八款 CLI 编码框架的可移植性](https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/)
+  > CNCF TAG Developer Experience 12 月 7 日发布一份比较，覆盖 Claude Code、Codex、OpenCode、Pi、Goose CLI、Cline、Cursor CLI 和 Copilot CLI。作者把模型供应商选择、项目约定、无交互的 CI 执行能力和迁移成本分开记录，并将矩阵定义为当时版本的快照，未给工具排名。
+
+## 研究与验证
+
+- [预印本检查编码 agent 是否遵守开发流程](https://arxiv.org/abs/2612.12229)
+  > Zipeng Ling 等人 12 月 8 日发表预印本，从 51 份指令资料提取 771 条流程要求，用 mini-SWE-agent 在 100 道 SWE-bench Pro 任务上测试四款模型。使用原始指令时，四款模型各自的平均遵循率为 38.4% 至 52.5%；删掉某条要求后，作者仍观察到 28.2% 至 42.4% 的遵循率。作者评估的是执行过程中的要求，而非补丁能否通过测试。
+
+- [Google Anneal alpha.17 新增静态证明检查和属性测试生成](https://github.com/google/anneal/releases/tag/anneal-v0.2.0-alpha.17)
+  > Google 的 Anneal 发布 0.2.0-alpha.17，为语言服务器增加静态证明检查，并新增从契约生成属性测试的工具。Anneal 结合 Rust 程序、规范与 Lean 4 证明，报告已证明的属性、依赖的假设与未通过之处；这次发布仍然是 alpha 预览。
