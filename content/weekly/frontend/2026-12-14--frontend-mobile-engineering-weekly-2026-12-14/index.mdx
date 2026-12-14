@@ -1,0 +1,53 @@
+---
+title: Frontend & Mobile Engineering Weekly：React Native 0.89 为 Community CLI 新项目默认启用 SwiftPM
+slug: frontend-mobile-engineering-weekly-2026-12-14
+description: 12 月 7 日至 13 日，React Native 0.89 为 Community CLI 新项目默认启用 SwiftPM，Expo Observe 的崩溃上报正式可用，Playwright 支持按报错设置重试次数。
+date: 2026-12-14
+lastUpdated: 2026-12-14
+series: frontend
+tags:
+  - React Native
+  - SwiftPM
+  - Metro
+  - Expo
+  - Xcode
+  - SvelteKit
+  - Cloudflare Workers
+  - Playwright
+  - Vitest
+  - Node.js
+  - pnpm
+searchIndex: true
+---
+
+本期覆盖 2026 年 12 月 7 日至 13 日（UTC+8）。移动端有 React Native 新项目的依赖管理变化和 Expo 的崩溃上报，工程工具有 Playwright 重试规则、Vitest 测试日志和 pnpm 13 的首个预览版。
+
+## 移动端平台与框架
+
+- [React Native 0.89 为新建 Community CLI 项目默认启用 SwiftPM](https://reactnative.dev/blog/2026/12/09/react-native-0.89)
+  > React Native 团队 12 月 9 日发布 0.89。在 macOS 上使用 Community CLI 新建项目时，初始化命令默认接入 SwiftPM，不再运行 `pod install`；已有的 CocoaPods 项目不会自动迁移。随版更新的 Metro 0.88 支持在不同 Git worktree 或不同路径的 CI 检出目录间复用转换缓存。
+
+- [Expo Observe 正式开放 JavaScript 错误与原生崩溃上报](https://expo.dev/blog/observe-error-and-crash-reporting-ga)
+  > Expo 12 月 10 日将 Observe 的错误和崩溃上报转为正式功能，Android 和 iOS 的报告可以关联到对应的构建或更新版本。原生崩溃在应用下一次启动时上报，堆栈解析依赖源码映射或调试符号。Expo 仍把 ANR 和内存不足导致的进程退出列为后续工作。
+
+- [App Store Connect 开始接受 Xcode 27.3 RC 构建](https://developer.apple.com/help/app-store-connect/release-notes/)
+  > Apple 12 月 7 日宣布，使用 Xcode 27.3 RC 和对应 RC SDK 构建的应用可上传到 App Store Connect，用于 App Store 提交及 TestFlight 内部和外部测试。此前的 Xcode 27.3 Beta 上传公告只覆盖内部和外部测试。
+
+## Web 框架与部署
+
+- [SvelteKit 的 Cloudflare 适配器 10 改用 TypeScript 配置](https://github.com/sveltejs/kit/releases/tag/%40sveltejs/adapter-cloudflare%4010.0.0)
+  > Svelte 团队 12 月 8 日发布 `@sveltejs/adapter-cloudflare` 10.0.0。对于 Cloudflare Workers 部署，新版从 Vite 项目根目录读取 `cloudflare.config.ts`，不再使用 Wrangler 配置文件，并移除了原有的 `config` 选项。适配器要求 SvelteKit 3.4.0 或更新版本。
+
+## 构建、测试与运行时
+
+- [Playwright 1.66 支持按错误消息设置重试次数](https://github.com/microsoft/playwright/releases/tag/v1.66.0)
+  > Playwright 1.66.0 允许在全局、项目或测试组配置中列出重试规则，为不同错误消息设置不同的重试次数。如果同时匹配多条规则，Playwright 取最大的次数，并以最近一次失败的报错决定本次匹配结果。
+
+- [Vitest 5.2 Beta 2 将控制台日志关联到每次测试尝试](https://github.com/vitest-dev/vitest/releases/tag/v5.2.0-beta.2)
+  > Vitest 团队 12 月 10 日发布 5.2.0-beta.2。该测试版能将控制台输出归到具体的一次测试尝试，并在结果摘要显示模块缓存用量。Vitest 同时在这个预发布版本中移除了 OpenTelemetry 集成的实验标记。
+
+- [pnpm 13 首个 Alpha 默认使用全局虚拟存储和新版锁文件](https://github.com/pnpm/pnpm/releases/tag/v13.0.0-alpha.0)
+  > pnpm 团队 12 月 11 日发布 13.0.0-alpha.0，依赖默认从全局虚拟存储链接到项目，项目仍可显式选择项目级虚拟存储。这个预览版默认写入 v13 格式的 `pnpm-lock.yaml`，安装时能读取并转换已有的 v9 锁文件，已不支持配置为写入 v9。
+
+- [Node.js 为 22、24 和 26 三条维护线发布安全更新](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+  > Node.js 项目 12 月 9 日发布 22.24.0、24.24.0 和 26.15.0。项目公告列出了各维护线受影响的范围，修复涉及 HTTP/2、TLS、加密模块及权限模型等组件，并注明不同维护线所包含的修复并不完全相同。
