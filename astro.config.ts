@@ -16,7 +16,7 @@ import rehypeSlug from 'rehype-slug'
 import remarkDirective from 'remark-directive'
 import remarkSmartypants from 'remark-smartypants'
 import { SITE } from './src/constants'
-import { remarkAsides, remarkMermaid } from './src/remark'
+import { remarkAsides, remarkLiteralDirectives, remarkMermaid } from './src/remark'
 import { lastmodForUrl } from './src/sitemap-lastmod'
 import { pagefindIntegration } from './src/utils'
 
@@ -48,7 +48,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       smartypants: false,
-      remarkPlugins: [[remarkSmartypants, { backticks: false }], remarkDirective, remarkAsides, remarkMermaid],
+      remarkPlugins: [[remarkSmartypants, { backticks: false }], remarkDirective, remarkLiteralDirectives, remarkAsides, remarkMermaid],
       rehypePlugins: [
         rehypeSlug,
         [

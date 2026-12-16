@@ -60,6 +60,35 @@ export function remarkAsides() {
   }
 }
 
+/**
+ * remark-directive parses `:name` as a textDirective and `::name` as a
+ * leafDirective. This site renders only containerDirectives (`:::note`), so
+ * those nodes have no output: left in place, a time like `21:42` became a
+ * `<div></div>` that split the paragraph around it. Put the source text back.
+ */
+export function remarkLiteralDirectives() {
+  return (tree: Root, file: { value?: unknown }) => {
+    const source = typeof file.value === 'string' ? file.value : ''
+
+    visit(tree, (node, nodeIndex, parent) => {
+      if (!parent || nodeIndex === undefined)
+        return
+
+      const directive = node as { type: string, name?: string, position?: { start: { offset?: number }, end: { offset?: number } } }
+      if (directive.type !== 'textDirective' && directive.type !== 'leafDirective')
+        return
+
+      const start = directive.position?.start.offset
+      const end = directive.position?.end.offset
+      const literal = source && typeof start === 'number' && typeof end === 'number'
+        ? source.slice(start, end)
+        : `${directive.type === 'leafDirective' ? '::' : ':'}${directive.name ?? ''}`
+
+      parent.children.splice(nodeIndex, 1, { type: 'text', value: literal })
+    })
+  }
+}
+
 export function remarkMermaid() {
   return (tree: Root) => {
     visit(tree, (node, nodeIndex, parent) => {

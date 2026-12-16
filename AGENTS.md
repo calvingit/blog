@@ -51,7 +51,7 @@ All site-wide settings live here: `SITE` (URL, title, description, lang), `HEADE
 
 `astro.config.ts` wires the full remark/rehype pipeline:
 
-- **remark:** `remarkSmartypants`, `remarkDirective` + custom `remarkAsides` (`src/remark.ts`) transforms `:::note/tip/caution/danger` directives into `<Aside>` MDX components.
+- **remark:** `remarkSmartypants`, `remarkDirective` + custom `remarkAsides` (`src/remark.ts`) transforms `:::note/tip/caution/danger` directives into `<Aside>` MDX components. `remarkLiteralDirectives` (same file) turns the inline `:name` and `::name` directives back into their source text: only `:::` containers have a renderer here, and leaving those nodes in place split prose such as `21:42` or `arXiv:2610.38521` into separate paragraphs.
 - **rehype:** `rehypeSlug`, `rehypeExternalLinks` (opens in new tab, adds sr-only label), `rehypeAutolinkHeadings`.
 
 ### Search (Pagefind)

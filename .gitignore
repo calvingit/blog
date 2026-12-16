@@ -27,4 +27,5 @@ pnpm-debug.log*
 .codex/hooks.json
 .memorix/hooks.json
 .zcode/
+.archify/
 local_cache/
