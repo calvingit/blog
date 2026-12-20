@@ -1,0 +1,50 @@
+---
+title: AI Software Engineering Weekly：GitHub 公开预览 PR Artifacts
+slug: ai-software-engineering-weekly-2026-12-21
+description: 12 月 14 日至 20 日，GitHub 公开预览 PR Artifacts，Claude Code 测试 MCP 事件订阅，三项实验分别评估 GUI 测试、代码审查与 Skills。
+date: 2026-12-21
+lastUpdated: 2026-12-21
+series: ai
+tags:
+  - GitHub
+  - Codex
+  - Claude Code
+  - Gemini CLI
+  - Sakana Code
+  - MCP
+  - Agent Skills
+  - SWE-sweep-GUI
+searchIndex: true
+---
+
+本期覆盖 2026 年 12 月 14 日至 20 日（UTC+8）。GitHub 为 PR 新增可关联提交的产物页签，Claude Code 开始测试 MCP 事件订阅，三项实验分别评估了 agent 的桌面应用测试、代码审查和带 Skill 的修复表现。
+
+## 开发工具与协作
+
+- [GitHub 公开预览 PR Artifacts](https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/)
+  > GitHub 12 月 15 日开放 PR Artifacts 公开预览。审查报告、图表和交互式 HTML 可以放在 PR 的 Artifacts 页签，并可关联到具体提交，标明证据对应哪个版本。GitHub.com 用户需在 Feature Preview 中为账号启用功能；发布可通过 REST API、GitHub CLI 扩展或 GitHub MCP Server 完成。
+
+- [Codex CLI 0.178.0 加入持续任务命令](https://github.com/openai/codex/releases/tag/rust-v0.178.0)
+  > OpenAI 在 Codex CLI 0.178.0 中为支持此功能的对话加入 `/goal` 和 `/persistent`。用户可以先设置目标，再开启或关闭持续模式；当前轮次即使处于等待状态，仍可按 Tab 补充指令。该版本也补全了 `codex exec --json` 对工具调用、Hook 提示和子 agent 活动的记录。
+
+- [Sakana AI 开源 Sakana Code 的核心引擎和 CLI](https://sakana.ai/sakana-code-release/)
+  > Sakana AI 12 月 15 日发布 Sakana Code 和默认模型 Fugu Max v2。团队以 Apache 2.0 许可证公开核心引擎与 CLI，支持通过插件替换控制循环、工具、中间件和界面。首发提供 macOS 桌面端，以及 macOS 和 Linux 的 CLI。
+
+## Agent 运行与集成
+
+- [Claude Code 开始测试 MCP 事件订阅](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code)
+  > Anthropic 12 月 15 日公告，Claude Code 可以订阅支持该能力的 MCP 服务器事件，例如收到构建完成事件后继续处理。功能仍处于自愿加入的 Beta，只向 Pro、Max 和 Ultra 开放，需要从本地终端启动 Claude Code 2.1.345 或更新版本，并显式启用实验选项。
+
+- [Gemini CLI 0.74.0 限制网页搜索等待时间](https://github.com/google-gemini/gemini-cli/blob/679dc9d/docs/changelogs/latest.md)
+  > Google 12 月 15 日发布 Gemini CLI 0.74.0，给网页搜索请求设定独立超时，并在中止或取消后停止重试。新版同时将容器沙箱改为精简的多阶段 Node.js 22 镜像，全局包管理器需要显式启用。
+
+## 研究与评测
+
+- [SWE-sweep-GUI 让 agent 自行设计桌面应用测试](https://arxiv.org/abs/2612.23840)
+  > Xiangyang Wang 等人 12 月 15 日提交预印本，以 110 个 Linux 桌面应用和 2,312 个历史缺陷构建基准。Agent 只能使用应用和用户手册，看不到源代码，每次测试限时 6 小时。作者评估了 11 款模型的 21 种配置，最佳配置找到了 13.06% 的参考缺陷，多数配置低于 5%。
+
+- [预印本测量两条评论上限下的审查成本](https://arxiv.org/abs/2612.25690)
+  > Tuhin Kanti Sharma 12 月 16 日提交预印本，比较不同推理强度下的代码审查效果。在每个 PR 最多报两条发现的实验里，提高推理强度让参测的五款模型匹配一个已知缺陷的成本都上升，只有 GPT-6.2 Sol 匹配到的已知缺陷比例有显著提高。这个结果针对有评论上限的实验设置。
+
+- [RELAI 在 15 个历史修复任务上对比六组 Skills](https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse)
+  > RELAI 12 月 17 日公布实验，在 15 个开源仓库各选一道已合并的缺陷修复任务，用四种 agent 配置分别测试启用和不启用 Skill 的结果。按隐藏测试、项目检查和代码审查共同判定可合并时，24 种 Skill 与 agent 组合中有 18 种低于无 Skill 基线，2 种持平，4 种更高。结果限于这批缺陷修复任务与所测配置。
