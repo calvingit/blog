@@ -1,0 +1,52 @@
+---
+title: Frontend & Mobile Engineering Weekly：Bun 1.5 可将 JavaScript 提前编译成原生程序
+slug: frontend-mobile-engineering-weekly-2026-12-21
+description: 12 月 14 日至 20 日，Bun 1.5 加入原生编译和 Vitest 兼容，Expo SDK 59 进入 Beta，Safari 27.3 扩大离开主线程运行的动画范围。
+date: 2026-12-21
+lastUpdated: 2026-12-21
+series: frontend
+tags:
+  - Bun
+  - Vitest
+  - Expo
+  - SwiftPM
+  - Android
+  - Jetpack Compose
+  - Safari
+  - WebKit
+  - CSS
+  - Kotlin
+searchIndex: true
+---
+
+本期覆盖 2026 年 12 月 14 日至 20 日（UTC+8）。Bun 发布原生编译工具，Expo 开放 SDK 59 测试版，Google 更新了 Android 18 测试版和 Android CLI。WebKit 也解释了 Safari 27.3 如何让更多动画离开主线程运行。
+
+## 运行时、构建与测试
+
+- [Bun 1.5 加入原生编译和 Vitest 兼容](https://bun.com/blog/bun-v1.5)
+  > Bun 团队 12 月 18 日发布 1.5，`bun compile` 可将 JavaScript 和 TypeScript 提前编译为原生可执行文件，但只能为当前平台构建，且类型错误会中止编译。新版 `bun test` 能运行从 `vitest` 导入 API 的测试文件，但不读取 `vitest.config.ts`，也不支持 Vitest 的浏览器模式。
+
+- [JetBrains 介绍 Kotlin Toolchain 0.15 的 KAR 支持](https://blog.jetbrains.com/kotlin/2026/12/kotlin-toolchain-0-15-kotlin-2-5-and-kar-format-support/)
+  > JetBrains 本周介绍了 Kotlin Toolchain 0.15.0 对 Kotlin Archive（KAR）的支持：工具链可以读取以 KAR 发布的依赖，但还不能用它发布 KAR。新版也限制了 CPU 密集任务的并行数，以减少多模块项目同时拉起的子进程。
+
+## 移动端平台与框架
+
+- [Expo SDK 59 开始测试，Expo Modules 2.0 进入公开测试](https://expo.dev/changelog/sdk-59-beta)
+  > Expo 12 月 16 日开放 SDK 59 Beta，测试版使用 React Native 0.89.1。通过 `create-expo-app` 新建的 iOS 项目默认使用 SwiftPM，已有项目升级后仍保留 CocoaPods，除非手动切换。Expo Modules 2.0 的编译器插件会从 Swift 和 Kotlin 声明生成 JavaScript 绑定；Expo 明确表示公开测试期间 API 仍可能变化。
+
+- [Android 18 Beta 2 修复通知栏回复和预测性返回相关问题](https://developer.android.com/about/versions/18/release-notes)
+  > Google 12 月 17 日发布 Android 18 Beta 2，构建号为 `DP21.261204.009`。该测试版修复了媒体通知出现时通知栏回复可能被截断，以及部分不支持预测性返回手势的应用在返回时误触发 Circle to Search 的问题；模拟器提供 64 位 x86 和 ARMv8-A 支持。
+
+- [AndroidX Biometric 1.4.0 新增 Compose 库](https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android)
+  > Google 12 月 15 日宣布更新 AndroidX Biometric，并推出同版本的 `biometric-compose`。新接口允许 composable 和 ComponentActivity 直接发起验证，回调统一返回最终结果，提示框在旋转、折叠屏姿态切换或分屏时保持连接。原有 `BiometricPrompt` 实现仍可继续使用。
+
+- [Android CLI 可不启动模拟器直接渲染 Compose Preview](https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling)
+  > Google 12 月 15 日介绍 Android CLI 的一批更新。`android preview` 可以不启动 IDE 或模拟器，直接输出预览 PNG，也能输出组件树 JSON。新版还提供连接设备或模拟器的 Perfetto 系统追踪，以及登录后查询有权访问的 Firebase Crashlytics 项目的命令。
+
+## 浏览器与 Web 平台
+
+- [Safari 27.3 让更多动画离开主线程运行](https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/)
+  > WebKit 团队 12 月 17 日解释了 Safari 27.3 的 Threaded Animations。新系统扩大了可加速的范围，例如播放速率不为 1、使用 `add` 或 `accumulate` 合成的动画，以及同一元素同时具有滚动驱动和时间驱动动画的情况。影响布局的属性动画仍由主线程处理。
+
+- [web.dev 汇总 11 月达到 Baseline 的媒体状态选择器与 CSS Typed OM](https://web.dev/blog/web-platform-11-2026)
+  > Jeremy Wagner 12 月 14 日回顾了 11 月浏览器的进展：Chrome 158 补齐了 `:playing`、`:buffering` 等媒体状态伪类，Firefox 161 则补上 CSS Typed OM 与 `CSS.px()` 等数值构造函数，两组能力均达到 Baseline Newly available。文章同时指出，`CSSColorValue` 等颜色值接口尚未得到浏览器支持。
